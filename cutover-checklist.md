@@ -13,12 +13,13 @@
 - [ ] Mapping and conversion rules documented and signed off (field by field, incl. defaults for legacy blanks)
 - [ ] Validation rule set agreed (see `validation-sql-samples.sql`) — every rule has an owner and a fix path
 - [ ] Exclusion criteria agreed in writing (inactive customers, obsolete materials) — exclusions are counted, never silently dropped
-- [ ] Load sequence defined by dependency: configuration → customer → material → vendor → pricing → open items/stock
+- [ ] Load sequence defined by dependency: configuration → customer → material → vendor → pricing → production master data (BOMs, routings, work centers, production versions) → open items/stock
+- [ ] Load tooling agreed per object: S/4HANA **Migration Cockpit** (LTMC/LTMOM) for S/4HANA targets, LSMW-style batch input recordings where the object or source system calls for them
 - [ ] Cutover plan with task durations, owners, and a named decision-maker for go/no-go
 
 ## Phase 1 — Mock Load 1 (structure & mapping proof)
 
-- [ ] Load executed in the test environment in dependency sequence
+- [ ] Load executed in the test environment in dependency sequence (mock loads run in the Migration Cockpit, errors worked from its error log with the business)
 - [ ] Load error log reviewed — every error categorised (mapping / source data / configuration)
 - [ ] Reconciliation counts compared to baseline: source − exclusions = loaded, variance explained line by line
 - [ ] Validation checks run on loaded data; failures assigned to owners with fix dates

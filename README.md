@@ -13,9 +13,15 @@ How I run the data side of an SAP S/4HANA programme: migrating and validating th
 
 | File | What it demonstrates |
 |---|---|
+| `discovery-and-configuration-notes.md` | The front end of the lifecycle — discovery, fit/gap analysis and blueprinting, plus my SPRO configuration notes for SD (and the MM/PP configuration my data work depends on) |
 | `otc-process-and-data-flow.md` | The OTC cycle end to end — documents at each handoff, the master data each step depends on, and the failure points I have fixed |
 | `validation-sql-samples.sql` | 10 SQL validation checks I use on customer / material / pricing data before and after a load |
+| `pricing-and-aatp-notes.md` | Pricing design via the condition technique (incl. rebates) and availability checking — classic ATP and S/4HANA aATP (allocation, backorder processing) |
+| `idoc-edi-troubleshooting.md` | Interface support for the external OTC/SD interfaces — IDoc status codes, the error patterns I clear, and my reprocessing discipline |
+| `testing-and-defect-flow.md` | How I build and run integration test sets (250 / 200 scenarios) across SD, MM, PP and the interfaces, and the defect lifecycle I work to |
 | `cutover-checklist.md` | The phased cutover checklist I work to — mock loads, validation, sign-off, go-live, hypercare |
+
+**End-to-end scope:** this pack is a complete lifecycle pack, not a fragment. It follows one SAP programme from discovery and blueprint, through configuration, data migration and validation, integration testing, interface go-live, cutover and hypercare — the same sequence as my project work. (It documents and demonstrates with sample artefacts; it does not execute, because SAP configuration and transactions only run inside an SAP system.)
 
 ## The business problem
 
