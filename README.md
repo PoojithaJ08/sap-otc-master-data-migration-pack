@@ -7,9 +7,13 @@
 
 ---
 
-## What this pack shows
+## Why I built this
 
-How I run the data side of an SAP S/4HANA programme: migrating and validating the customer, material, vendor and pricing master data that the Order-to-Cash (OTC) cycle depends on, proving it with repeatable validation checks, and carrying it through cutover to go-live without breaking the order flow.
+People kept asking me in interviews, "so what does your data work on a programme actually look like?" It's hard to answer in the abstract. So I wrote down how I run it — the documents I produce, the checks I run, the order I do things in — using the same shape as my last few programmes, with sample artefacts instead of client ones.
+
+## What's in the pack
+
+The data side of an SAP S/4HANA programme: getting the customer, material, vendor and pricing master data that the Order-to-Cash cycle depends on into the new system, proving it's right with checks I can re-run, and carrying it through cutover to go-live without breaking the order flow.
 
 | File | What it demonstrates |
 |---|---|
@@ -21,7 +25,7 @@ How I run the data side of an SAP S/4HANA programme: migrating and validating th
 | `testing-and-defect-flow.md` | How I build and run integration test sets (250 / 200 scenarios) across SD, MM, PP and the interfaces, and the defect lifecycle I work to |
 | `cutover-checklist.md` | The phased cutover checklist I work to — mock loads, validation, sign-off, go-live, hypercare |
 
-**End-to-end scope:** this pack is a complete lifecycle pack, not a fragment. It follows one SAP programme from discovery and blueprint, through configuration, data migration and validation, integration testing, interface go-live, cutover and hypercare — the same sequence as my project work. (It documents and demonstrates with sample artefacts; it does not execute, because SAP configuration and transactions only run inside an SAP system.)
+This is the whole lifecycle, not a fragment. One programme, followed from discovery and blueprint through configuration, data migration and validation, integration testing, interface go-live, cutover and hypercare — the same sequence as my project work. One honest caveat: it documents and demonstrates with sample artefacts; it doesn't execute, because SAP configuration and transactions only run inside an SAP system.
 
 ## Architecture
 
@@ -40,11 +44,11 @@ flowchart TD
 
 ## The business problem
 
-An OTC cycle is only as good as its master data. A missing pricing condition, a duplicated customer, or a material with no sales view doesn't fail loudly at load time — it fails later, as a blocked order, a wrong invoice, or a delivery that can't post goods issue. On every programme I have worked on, the expensive problems were data problems wearing a process costume. My job is to catch them in validation, not in production.
+An OTC cycle is only as good as its master data. A missing pricing condition, a duplicated customer, or a material with no sales view doesn't fail loudly at load time — it fails later, as a blocked order, a wrong invoice, or a delivery that can't post goods issue. On every programme I've worked on, the expensive problems turned out to be data problems wearing a process costume. My job is to catch them in validation, not in production.
 
 ## My role
 
-Across my SAP projects I have owned the functional data workstream for SD/MM/PP: data extraction and mapping support, load preparation, validation and cleansing, reconciliation counts back to source, integration test execution, business sign-off, cutover support, and user training.
+On my SAP projects I've owned the functional data workstream for SD/MM/PP. That means data extraction and mapping support, load preparation, validation and cleansing, reconciliation counts back to source, integration test execution, business sign-off, cutover support, and user training. The unglamorous parts, mostly — but they're the parts go-live depends on.
 
 ## Outcomes from my project work
 
