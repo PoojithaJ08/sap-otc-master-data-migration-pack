@@ -23,6 +23,21 @@ How I run the data side of an SAP S/4HANA programme: migrating and validating th
 
 **End-to-end scope:** this pack is a complete lifecycle pack, not a fragment. It follows one SAP programme from discovery and blueprint, through configuration, data migration and validation, integration testing, interface go-live, cutover and hypercare — the same sequence as my project work. (It documents and demonstrates with sample artefacts; it does not execute, because SAP configuration and transactions only run inside an SAP system.)
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Discovery and Blueprint] --> B[SPRO Configuration]
+    B --> C[Master Data Migration - Migration Cockpit and LSMW]
+    C --> D[Validation - SQL Checks]
+    D --> E[Integration Testing]
+    E --> F[Cutover]
+    F --> G[Go-live and Hypercare]
+    H[IDoc and EDI Interfaces] --> E
+    I[Pricing and aATP] --> B
+    I --> D
+```
+
 ## The business problem
 
 An OTC cycle is only as good as its master data. A missing pricing condition, a duplicated customer, or a material with no sales view doesn't fail loudly at load time — it fails later, as a blocked order, a wrong invoice, or a delivery that can't post goods issue. On every programme I have worked on, the expensive problems were data problems wearing a process costume. My job is to catch them in validation, not in production.
